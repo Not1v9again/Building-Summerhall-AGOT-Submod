@@ -1,6 +1,6 @@
 # Building Summerhall - AGOT Submod
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3793060816) · [Version 1.0.3](https://steamcommunity.com/sharedfiles/filedetails/changelog/3793060816)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3793060816) · [Version 1.0.4](https://steamcommunity.com/sharedfiles/filedetails/changelog/3793060816)
 
 In campaigns starting before **185 AC**, the Iron Throne can buy, lease or claim land for Summerhall after Dorne joins the realm.
 
