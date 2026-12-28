@@ -1,0 +1,7 @@
+﻿# Province scope. A restored castle alone still has the ruined special building.
+rs_summerhall_palace_complete_trigger = {
+	OR = {
+		has_building_or_higher = agot_summerhall_01
+		has_building_or_higher = agot_summerhall_ruins_02
+	}
+}

@@ -1,0 +1,242 @@
+﻿on_war_started = {
+	on_actions = {
+		rs_summerhall_on_war_started
+	}
+}
+
+on_title_gain = {
+	on_actions = {
+		rs_summerhall_on_title_gain
+	}
+}
+
+on_title_lost = {
+	on_actions = {
+		rs_summerhall_on_title_lost
+	}
+}
+
+yearly_global_pulse = {
+	on_actions = {
+		rs_summerhall_yearly_maintenance
+	}
+}
+
+rs_summerhall_on_war_started = {
+	trigger = {
+		exists = scope:war
+		exists = scope:attacker
+		exists = scope:defender
+	}
+	effect = {
+		if = {
+			limit = {
+				exists = title:h_the_iron_throne.holder
+				exists = title:c_summerfield.holder
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:princely
+				}
+				scope:defender = title:c_summerfield.holder
+				scope:defender = {
+					is_vassal_of = title:h_the_iron_throne.holder
+				}
+				title:h_the_iron_throne.holder = {
+					is_alive = yes
+					NOT = { is_participant_in_war = scope:war }
+				}
+			}
+			title:h_the_iron_throne.holder = {
+				save_scope_as = rs_iron_throne_defender
+			}
+			scope:war = {
+				add_defender = scope:rs_iron_throne_defender
+			}
+		}
+	}
+}
+
+rs_summerhall_on_title_gain = {
+	effect = {
+		if = {
+			limit = {
+				has_game_rule = rs_summerhall_separate_royal_seats
+				scope:title = title:k_dragonstone
+				OR = {
+					scope:transfer_type = flag:inheritance
+					scope:transfer_type = flag:granted
+				}
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:princely
+				}
+				has_title = title:d_summerhall
+				exists = title:h_the_iron_throne.holder
+				NOT = { root = title:h_the_iron_throne.holder }
+			}
+			rs_return_princely_summerhall_to_crown_effect = yes
+		}
+
+		if = {
+			limit = {
+				has_game_rule = rs_summerhall_lifetime_seat
+				scope:title = title:d_summerhall
+				scope:transfer_type = flag:inheritance
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:princely
+				}
+				has_title = title:d_summerhall
+				exists = title:h_the_iron_throne.holder
+				NOT = { root = title:h_the_iron_throne.holder }
+			}
+			trigger_event = {
+				id = rs_summerhall.0006
+				days = 1
+			}
+		}
+
+		if = {
+			limit = {
+				scope:title = title:d_summerhall
+				has_title = title:d_summerhall
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:princely
+				}
+			}
+			if = {
+				limit = {
+					NOT = { root = title:h_the_iron_throne.holder }
+					NOT = { has_character_flag = ai_should_not_transfer }
+				}
+				add_character_flag = ai_should_not_transfer
+				add_character_flag = rs_summerhall_applied_ai_protection
+			}
+			if = {
+				limit = {
+					exists = title:h_the_iron_throne.holder
+					NOT = { root = title:h_the_iron_throne.holder }
+				}
+				trigger_event = {
+					id = rs_summerhall.0005
+					days = 1
+				}
+			}
+			if = {
+				limit = {
+					root = title:h_the_iron_throne.holder
+					is_ai = no
+					has_title = title:c_summerfield
+					OR = {
+						scope:transfer_type = flag:inheritance
+						scope:transfer_type = flag:returned
+					}
+				}
+				trigger_event = {
+					id = rs_summerhall.0003
+					days = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:title = title:c_summerfield
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:ordinary
+				}
+				root = title:h_the_iron_throne.holder
+				is_ai = no
+				OR = {
+					scope:transfer_type = flag:inheritance
+					scope:transfer_type = flag:returned
+				}
+			}
+			trigger_event = {
+				id = rs_summerhall.0003
+				days = 1
+			}
+		}
+	}
+}
+
+rs_summerhall_on_title_lost = {
+	effect = {
+		if = {
+			limit = {
+				scope:title = title:d_summerhall
+				NOT = { has_title = title:d_summerhall }
+				has_character_flag = rs_summerhall_applied_palatinate
+			}
+			trigger_event = {
+				id = rs_summerhall.0005
+				days = 1
+			}
+		}
+
+		if = {
+			limit = {
+				scope:title = title:d_summerhall
+				NOT = { has_title = title:d_summerhall }
+				has_character_flag = rs_summerhall_applied_ai_protection
+			}
+			remove_character_flag = ai_should_not_transfer
+			remove_character_flag = rs_summerhall_applied_ai_protection
+		}
+	}
+}
+
+rs_summerhall_yearly_maintenance = {
+	effect = {
+		if = {
+			limit = {
+				title:c_summerfield = { has_variable = rs_summerhall_lease }
+				exists = title:h_the_iron_throne.holder
+				exists = title:e_the_stormlands.holder
+				NOT = { title:h_the_iron_throne.holder = title:e_the_stormlands.holder }
+				title:c_summerfield.holder = {
+					OR = {
+						this = title:h_the_iron_throne.holder
+						any_liege_or_above = { this = title:h_the_iron_throne.holder }
+					}
+				}
+			}
+			title:h_the_iron_throne.holder = {
+				remove_short_term_gold = rs_summerhall_annual_rent
+			}
+			title:e_the_stormlands.holder = {
+				add_gold = rs_summerhall_annual_rent
+			}
+		}
+
+		if = {
+			limit = {
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:princely
+				}
+				exists = title:d_summerhall.holder
+				NOT = { title:d_summerhall.holder = title:h_the_iron_throne.holder }
+			}
+			title:d_summerhall.holder = {
+				if = {
+					limit = {
+						NOT = { has_character_flag = ai_should_not_transfer }
+					}
+					add_character_flag = ai_should_not_transfer
+					add_character_flag = rs_summerhall_applied_ai_protection
+				}
+				if = {
+					limit = {
+						exists = title:h_the_iron_throne.holder
+					}
+					trigger_event = {
+						id = rs_summerhall.0005
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}

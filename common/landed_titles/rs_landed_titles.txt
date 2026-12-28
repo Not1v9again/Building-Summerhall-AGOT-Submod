@@ -1,0 +1,8 @@
+﻿d_summerhall = {
+	color = { 207 180 37 }
+	capital = c_summerfield
+
+	can_create = {
+		always = no
+	}
+}

@@ -1,0 +1,68 @@
+﻿# AGOT 0.5.2.1, 00_agot_special_buildings_westeros.txt
+# Keep the original upgrade key. The only changes are the Crown route
+# and an egg event that does not convert an already restored castle.
+agot_summerhall_ruins_02 = {
+	construction_time = very_slow_construction_time
+
+	type_icon = "icon_structure_summerhall.dds"
+
+	asset = {
+		type = pdxmesh
+		name = "building_special_summerhallcomplete_mesh"
+	}
+
+	can_construct_potential = {
+		building_requirement_tribal = no
+	}
+
+	can_construct = {
+		has_holding_type = castle_holding
+		OR = {
+			scope:holder.dynasty = dynasty:dynn_Targaryen
+			scope:holder = {
+				has_primary_title = title:h_the_iron_throne
+				has_title = title:b_summerhall
+			}
+		}
+	}
+
+	on_complete = {
+		random = {
+			chance = 25
+			modifier = {
+				factor = 0
+				has_global_variable = summerhall_egg_found
+			}
+			county.holder = { trigger_event = rs_summerhall.0007 }
+		}
+	}
+
+	is_enabled = {
+		agot_generic_is_special_building_enabled = yes
+	}
+
+	cost_gold = expensive_building_tier_6_cost
+
+	character_modifier = {
+		monthly_dynasty_prestige_mult = 0.05
+		stress_gain_mult = -0.10
+		court_grandeur_baseline_add = 8
+		powerful_vassal_opinion = 5
+		legitimacy_gain_mult = 0.1
+	}
+
+	county_modifier = {
+		tax_mult = low_building_tax_mult_tier_2
+		development_growth_factor = 0.2
+		monthly_county_control_growth_factor = 0.1
+	}
+
+	ai_value = {
+		base = 100
+		culture_likely_to_fortify_modifier = yes
+	}
+
+	type = special
+
+	flag = travel_point_of_interest_diplomatic
+}

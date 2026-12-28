@@ -1,0 +1,346 @@
+﻿rs_take_summerhall_lands_effect = {
+	create_title_and_vassal_change = {
+		type = returned
+		save_scope_as = rs_summerhall_change
+		add_claim_on_loss = no
+	}
+	title:c_summerfield = {
+		change_title_holder_include_vassals = {
+			holder = root
+			change = scope:rs_summerhall_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:rs_summerhall_change
+
+	if = {
+		limit = {
+			title:b_summerhall.title_province = { has_holding = no }
+		}
+		title:b_summerhall.title_province = {
+			set_holding_type = castle_holding
+		}
+	}
+
+	if = {
+		limit = {
+			NOT = { title:b_summerhall.holder ?= root }
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = rs_summerhall_barony_change
+			add_claim_on_loss = no
+		}
+		title:b_summerhall = {
+			change_title_holder = {
+				holder = root
+				change = scope:rs_summerhall_barony_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:rs_summerhall_barony_change
+	}
+
+	title:c_summerfield = {
+		save_title_name_change_data = { TRANSFER_VAR = no }
+		reset_title_name = yes
+		set_variable = rs_summerhall_established
+	}
+	title:b_summerhall = {
+		save_title_name_change_data = { TRANSFER_VAR = no }
+		reset_title_name = yes
+		set_capital_barony = yes
+	}
+}
+
+rs_make_summerhall_princely_seat_effect = {
+	# Keep the historical/current holder, including when it is the Crown.
+	title:c_summerfield.holder = { save_scope_as = rs_summerhall_seat_holder }
+	title:c_summerfield = {
+		set_variable = rs_summerhall_established
+		set_variable = {
+			name = rs_summerhall_status
+			value = flag:princely
+		}
+		set_de_jure_liege_title = title:d_summerhall
+	}
+	title:d_summerhall = {
+		set_de_jure_liege_title = title:k_the_blackwater
+		set_coa = c_summerfield
+	}
+
+	if = {
+		limit = {
+			NOT = { title:d_summerhall.holder ?= scope:rs_summerhall_seat_holder }
+		}
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = rs_summerhall_duchy_change
+			add_claim_on_loss = no
+		}
+		title:d_summerhall = {
+			change_title_holder = {
+				holder = scope:rs_summerhall_seat_holder
+				change = scope:rs_summerhall_duchy_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:rs_summerhall_duchy_change
+	}
+
+	if = {
+		limit = { NOT = { scope:rs_summerhall_seat_holder = root } }
+		if = {
+			limit = { NOT = { scope:rs_summerhall_seat_holder.liege ?= root } }
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = rs_summerhall_status_liege_change
+				add_claim_on_loss = no
+			}
+			scope:rs_summerhall_seat_holder = {
+				change_liege = {
+					liege = root
+					change = scope:rs_summerhall_status_liege_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:rs_summerhall_status_liege_change
+		}
+		scope:rs_summerhall_seat_holder = {
+			if = {
+				limit = { NOT = { has_character_flag = ai_should_not_transfer } }
+				add_character_flag = ai_should_not_transfer
+				add_character_flag = rs_summerhall_applied_ai_protection
+			}
+			trigger_event = {
+				id = rs_summerhall.0005
+				days = 1
+			}
+		}
+	}
+}
+
+rs_make_summerhall_ordinary_seat_effect = {
+	title:c_summerfield = {
+		set_variable = rs_summerhall_established
+		set_variable = {
+			name = rs_summerhall_status
+			value = flag:ordinary
+		}
+		set_de_jure_liege_title = title:d_grandview
+	}
+
+	# A historical holder already occupies the seat, so apply its ordinary
+	# jurisdiction now instead of waiting for the Grant Summerhall interaction.
+	if = {
+		limit = { NOT = { title:c_summerfield.holder = root } }
+		title:c_summerfield.holder = { save_scope_as = rs_summerhall_seat_holder }
+		if = {
+			limit = {
+				exists = title:d_grandview.holder
+				NOT = { title:d_grandview.holder = root }
+				title:d_grandview.holder = {
+					any_liege_or_above = { this = root }
+				}
+				scope:rs_summerhall_seat_holder.primary_title.tier < title:d_grandview.holder.primary_title.tier
+			}
+			if = {
+				limit = { NOT = { scope:rs_summerhall_seat_holder.liege ?= title:d_grandview.holder } }
+				create_title_and_vassal_change = {
+					type = granted
+					save_scope_as = rs_summerhall_status_liege_change
+					add_claim_on_loss = no
+				}
+				scope:rs_summerhall_seat_holder = {
+					change_liege = {
+						liege = title:d_grandview.holder
+						change = scope:rs_summerhall_status_liege_change
+					}
+				}
+				resolve_title_and_vassal_change = scope:rs_summerhall_status_liege_change
+			}
+		}
+		else_if = {
+			limit = {
+				exists = title:e_the_stormlands.holder
+				NOT = { title:e_the_stormlands.holder = root }
+				title:e_the_stormlands.holder = {
+					any_liege_or_above = { this = root }
+				}
+				scope:rs_summerhall_seat_holder.primary_title.tier < title:e_the_stormlands.holder.primary_title.tier
+			}
+			if = {
+				limit = { NOT = { scope:rs_summerhall_seat_holder.liege ?= title:e_the_stormlands.holder } }
+				create_title_and_vassal_change = {
+					type = granted
+					save_scope_as = rs_summerhall_status_liege_change
+					add_claim_on_loss = no
+				}
+				scope:rs_summerhall_seat_holder = {
+					change_liege = {
+						liege = title:e_the_stormlands.holder
+						change = scope:rs_summerhall_status_liege_change
+					}
+				}
+				resolve_title_and_vassal_change = scope:rs_summerhall_status_liege_change
+			}
+		}
+		title:c_summerfield = { remove_variable = rs_summerhall_lease }
+	}
+}
+
+# Return a princely Summerhall to the Iron Throne without disturbing its
+# permanent constitutional status. Used by the configurable succession rule.
+rs_return_princely_summerhall_to_crown_effect = {
+	if = {
+		limit = {
+			has_character_flag = rs_summerhall_applied_palatinate
+			exists = liege
+			vassal_contract_has_flag = has_palatinate_contract
+		}
+		add_character_flag = agot_potr_royal_decree_contract_bypass
+		vassal_contract_set_obligation_level = {
+			type = special_contract
+			level = 0
+		}
+		remove_character_flag = agot_potr_royal_decree_contract_bypass
+	}
+	remove_character_flag = rs_summerhall_applied_palatinate
+	create_title_and_vassal_change = {
+		type = returned
+		save_scope_as = rs_summerhall_crown_return_change
+		add_claim_on_loss = no
+	}
+	title:d_summerhall = {
+		change_title_holder = {
+			holder = title:h_the_iron_throne.holder
+			change = scope:rs_summerhall_crown_return_change
+		}
+	}
+	title:c_summerfield = {
+		change_title_holder_include_vassals = {
+			holder = title:h_the_iron_throne.holder
+			change = scope:rs_summerhall_crown_return_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:rs_summerhall_crown_return_change
+}
+
+rs_grant_summerhall_effect = {
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = rs_summerhall_grant_change
+		add_claim_on_loss = no
+	}
+
+	if = {
+		limit = {
+			title:c_summerfield = {
+				has_variable = rs_summerhall_status
+				var:rs_summerhall_status = flag:princely
+			}
+		}
+		title:d_summerhall = {
+			change_title_holder = {
+				holder = scope:recipient
+				change = scope:rs_summerhall_grant_change
+			}
+		}
+	}
+
+	title:c_summerfield = {
+		change_title_holder_include_vassals = {
+			holder = scope:recipient
+			change = scope:rs_summerhall_grant_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:rs_summerhall_grant_change
+
+	if = {
+		limit = {
+			title:c_summerfield = {
+				has_variable = rs_summerhall_status
+				var:rs_summerhall_status = flag:princely
+			}
+		}
+		if = {
+			limit = {
+				NOT = { scope:recipient.liege ?= scope:actor }
+			}
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = rs_summerhall_liege_change
+				add_claim_on_loss = no
+			}
+			scope:recipient = {
+				change_liege = {
+					liege = scope:actor
+					change = scope:rs_summerhall_liege_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:rs_summerhall_liege_change
+		}
+		scope:recipient = {
+			if = {
+				limit = {
+					NOT = { has_character_flag = ai_should_not_transfer }
+				}
+				add_character_flag = ai_should_not_transfer
+				add_character_flag = rs_summerhall_applied_ai_protection
+			}
+			trigger_event = {
+				id = rs_summerhall.0005
+				days = 1
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				exists = title:d_grandview.holder
+				NOT = { title:d_grandview.holder = scope:actor }
+				title:d_grandview.holder = {
+					OR = {
+						this = scope:actor
+						any_liege_or_above = { this = scope:actor }
+					}
+				}
+			}
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = rs_summerhall_liege_change
+				add_claim_on_loss = no
+			}
+			scope:recipient = {
+				change_liege = {
+					liege = title:d_grandview.holder
+					change = scope:rs_summerhall_liege_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:rs_summerhall_liege_change
+		}
+		else_if = {
+			limit = {
+				exists = title:e_the_stormlands.holder
+				NOT = { title:e_the_stormlands.holder = scope:actor }
+				title:e_the_stormlands.holder = {
+					OR = {
+						this = scope:actor
+						any_liege_or_above = { this = scope:actor }
+					}
+				}
+			}
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = rs_summerhall_liege_change
+				add_claim_on_loss = no
+			}
+			scope:recipient = {
+				change_liege = {
+					liege = title:e_the_stormlands.holder
+					change = scope:rs_summerhall_liege_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:rs_summerhall_liege_change
+		}
+		title:c_summerfield = {
+			remove_variable = rs_summerhall_lease
+		}
+	}
+}

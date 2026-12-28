@@ -1,0 +1,61 @@
+﻿# AGOT bypasses ordinary CK3 flavourization and assigns character titles
+# through this base scripted effect. Preserve that system, but substitute its
+# Prince/Princess keys when the displayed ruler personally holds the princely
+# Summerhall seat under its Palatinate contract.
+set_title_localization_effect = {
+	if = {
+		limit = {
+			exists = flag:$KEY$
+			switch = {
+				trigger = flag:$GENDER$
+				flag:male ?= { $SCOPE$ ?= { is_male = yes } }
+				flag:female ?= { $SCOPE$ ?= { is_female = yes } }
+				fallback = { always = yes }
+			}
+		}
+
+		if = {
+			limit = {
+				$SCOPE$ ?= {
+					primary_title ?= title:d_summerhall
+					vassal_contract_has_flag = has_palatinate_contract
+				}
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:princely
+				}
+			}
+			if = {
+				limit = { $SCOPE$ ?= { is_male = yes } }
+				save_scope_value_as = {
+					name = get_title
+					value = flag:king_rhoynish
+				}
+			}
+			else_if = {
+				limit = { $SCOPE$ ?= { is_female = yes } }
+				save_scope_value_as = {
+					name = get_title
+					value = flag:queen_rhoynish
+				}
+			}
+		}
+		else = {
+			# Unmodified AGOT fallback.
+			if = {
+				limit = { $SCOPE$ ?= { is_male = yes } }
+				save_scope_value_as = {
+					name = get_title
+					value = flag:$KEY$
+				}
+			}
+			else_if = {
+				limit = { $SCOPE$ ?= { is_female = yes } }
+				save_scope_value_as = {
+					name = get_title
+					value = flag:$KEY$
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,152 @@
+﻿rs_establish_summerhall_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/ironthrone/throneroom_ironthrone.dds"
+	}
+	decision_group_type = major
+	desc = rs_establish_summerhall_decision_desc
+	selection_tooltip = rs_establish_summerhall_decision_tooltip
+	confirm_text = rs_establish_summerhall_decision_confirm
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		is_ai = no
+		has_title = title:h_the_iron_throne
+		title:c_summerfield = {
+			NOT = { has_variable = rs_summerhall_established }
+		}
+		title:b_summerhall.title_province = {
+			NOR = {
+				has_building_or_higher = agot_summerhall_01
+				has_building_or_higher = agot_summerhall_ruins_01
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available = yes
+		is_at_war = no
+		title:e_dorne = {
+			exists = holder
+			holder = {
+				OR = {
+					this = root
+					any_liege_or_above = { this = root }
+				}
+			}
+		}
+		title:c_summerfield = {
+			exists = holder
+			holder = {
+				OR = {
+					this = root
+					any_liege_or_above = { this = root }
+				}
+			}
+		}
+		OR = {
+			title:c_summerfield.holder = root
+			exists = title:e_the_stormlands.holder
+		}
+		trigger_if = {
+			limit = {
+				NOT = { title:c_summerfield.holder = root }
+				title:e_the_stormlands.holder = root
+			}
+			gold >= rs_summerhall_purchase_cost
+		}
+	}
+
+	effect = {
+		custom_tooltip = rs_establish_summerhall_decision_acquisition_effect_tt
+		custom_tooltip = rs_establish_summerhall_decision_site_effect_tt
+		if = {
+			limit = { title:c_summerfield.holder = root }
+			trigger_event = rs_summerhall.0004
+		}
+		else = {
+			trigger_event = rs_summerhall.0001
+		}
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+rs_determine_summerhall_status_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/ironthrone/throneroom_ironthrone.dds"
+	}
+	decision_group_type = major
+	desc = rs_determine_summerhall_status_decision_desc
+	selection_tooltip = rs_determine_summerhall_status_decision_tooltip
+	confirm_text = rs_determine_summerhall_status_decision_confirm
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		is_ai = no
+		has_title = title:h_the_iron_throne
+		title:c_summerfield = {
+			NOT = { has_variable = rs_summerhall_status }
+		}
+		# Historical starts (and restored palaces) have no acquisition flag.
+		OR = {
+			title:c_summerfield = { has_variable = rs_summerhall_established }
+			title:b_summerhall.title_province = {
+				rs_summerhall_palace_complete_trigger = yes
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available = yes
+		is_at_war = no
+		# The Crown may settle an existing vassal's status as well as its own seat.
+		title:c_summerfield = {
+			exists = holder
+			holder = {
+				OR = {
+					this = root
+					any_liege_or_above = { this = root }
+				}
+			}
+		}
+		title:b_summerhall = {
+			exists = holder
+			holder = {
+				OR = {
+					this = root
+					any_liege_or_above = { this = root }
+				}
+			}
+		}
+		custom_description = {
+			text = rs_summerhall_palace_not_completed_tt
+			title:b_summerhall.title_province = {
+				rs_summerhall_palace_complete_trigger = yes
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = rs_determine_summerhall_status_princely_effect_tt
+		custom_tooltip = rs_determine_summerhall_status_ordinary_effect_tt
+		trigger_event = rs_summerhall.0002
+	}
+
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

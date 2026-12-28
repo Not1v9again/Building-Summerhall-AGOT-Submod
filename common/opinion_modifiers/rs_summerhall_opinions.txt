@@ -1,0 +1,3 @@
+﻿rs_claimed_stormlands_land_opinion = {
+	opinion = -30
+}

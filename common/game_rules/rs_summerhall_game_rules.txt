@@ -1,0 +1,11 @@
+﻿rs_princely_summerhall_succession = {
+	categories = {
+		agot
+	}
+
+	default = rs_summerhall_hereditary_seat
+
+	rs_summerhall_hereditary_seat = {}
+	rs_summerhall_separate_royal_seats = {}
+	rs_summerhall_lifetime_seat = {}
+}

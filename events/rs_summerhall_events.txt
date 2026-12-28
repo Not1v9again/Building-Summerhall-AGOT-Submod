@@ -1,0 +1,287 @@
+﻿namespace = rs_summerhall
+
+rs_summerhall.0001 = {
+	type = character_event
+	title = rs_summerhall.0001.t
+	desc = rs_summerhall.0001.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	immediate = {
+		title:c_summerfield.holder = { save_scope_as = rs_former_county_holder }
+		title:e_the_stormlands.holder = { save_scope_as = rs_stormlands_holder }
+	}
+
+	left_portrait = {
+		character = scope:rs_former_county_holder
+		animation = personality_rational
+	}
+
+	right_portrait = {
+		character = scope:rs_stormlands_holder
+		animation = personality_honorable
+	}
+
+	option = {
+		name = rs_summerhall.0001.a
+		trigger = { gold >= rs_summerhall_purchase_cost }
+		remove_short_term_gold = rs_summerhall_purchase_cost
+		scope:rs_former_county_holder = {
+			add_gold = rs_summerhall_purchase_cost
+		}
+		rs_take_summerhall_lands_effect = yes
+		if = {
+			limit = {
+				scope:rs_former_county_holder = {
+					is_alive = yes
+					is_landed = no
+				}
+			}
+			scope:rs_former_county_holder = { set_employer = root }
+		}
+		custom_tooltip = rs_summerhall_build_palace_tt
+	}
+
+	option = {
+		name = rs_summerhall.0001.b
+		trigger = { NOT = { scope:rs_stormlands_holder = root } }
+		title:c_summerfield = { set_variable = rs_summerhall_lease }
+		rs_take_summerhall_lands_effect = yes
+		custom_tooltip = rs_summerhall_lease_tt
+		custom_tooltip = rs_summerhall_build_palace_tt
+	}
+
+	option = {
+		name = rs_summerhall.0001.c
+		trigger = { NOT = { scope:rs_stormlands_holder = root } }
+		add_tyranny = medium_tyranny_gain
+		scope:rs_stormlands_holder.house ?= {
+			every_house_member = {
+				limit = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+				add_opinion = {
+					target = root
+					modifier = rs_claimed_stormlands_land_opinion
+					years = 15
+				}
+			}
+		}
+		rs_take_summerhall_lands_effect = yes
+		custom_tooltip = rs_summerhall_claim_tt
+		custom_tooltip = rs_summerhall_build_palace_tt
+	}
+	option = {
+		name = rs_summerhall_postpone
+		custom_tooltip = rs_summerhall_postpone_tt
+	}
+
+}
+
+rs_summerhall.0002 = {
+	type = character_event
+	title = rs_summerhall.0002.t
+	desc = rs_summerhall.0002.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	option = {
+		name = rs_summerhall.0002.a
+		rs_make_summerhall_princely_seat_effect = yes
+		if = {
+			limit = { has_title = title:c_summerfield }
+			custom_tooltip = rs_summerhall_grant_available_tt
+		}
+		else = { custom_tooltip = rs_summerhall_existing_holder_keeps_seat_tt }
+	}
+
+	option = {
+		name = rs_summerhall.0002.b
+		rs_make_summerhall_ordinary_seat_effect = yes
+		if = {
+			limit = { has_title = title:c_summerfield }
+			custom_tooltip = rs_summerhall_grant_available_tt
+		}
+		else = { custom_tooltip = rs_summerhall_existing_holder_keeps_seat_tt }
+	}
+}
+
+rs_summerhall.0003 = {
+	type = character_event
+	title = rs_summerhall.0003.t
+	desc = rs_summerhall.0003.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	option = {
+		name = rs_summerhall.0003.a
+		custom_tooltip = rs_summerhall_choose_recipient_tt
+	}
+
+	option = {
+		name = rs_summerhall.0003.b
+	}
+}
+
+rs_summerhall.0004 = {
+	type = character_event
+	title = rs_summerhall.0004.t
+	desc = rs_summerhall.0004.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	option = {
+		name = rs_summerhall.0004.a
+		rs_take_summerhall_lands_effect = yes
+		custom_tooltip = rs_summerhall_build_palace_tt
+	}
+	option = {
+		name = rs_summerhall_postpone
+		custom_tooltip = rs_summerhall_postpone_tt
+	}
+
+}
+
+rs_summerhall.0005 = {
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:princely
+				}
+				has_title = title:d_summerhall
+				exists = title:h_the_iron_throne.holder
+				NOT = { root = title:h_the_iron_throne.holder }
+				is_landed = yes
+				exists = liege
+				liege ?= title:h_the_iron_throne.holder
+			}
+			if = {
+				limit = {
+					NOT = { vassal_contract_has_flag = has_palatinate_contract }
+				}
+				add_character_flag = {
+					flag = startup_contracts
+					days = 1
+				}
+				add_character_flag = agot_potr_royal_decree_contract_bypass
+				vassal_contract_set_obligation_level = {
+					type = special_contract
+					level = 4
+				}
+				remove_character_flag = agot_potr_royal_decree_contract_bypass
+			}
+			if = {
+				limit = {
+					vassal_contract_has_flag = has_palatinate_contract
+					NOT = { has_character_flag = rs_summerhall_applied_palatinate }
+				}
+				add_character_flag = rs_summerhall_applied_palatinate
+			}
+			if = {
+				limit = {
+					NOT = { has_character_flag = ai_should_not_transfer }
+				}
+				add_character_flag = ai_should_not_transfer
+				add_character_flag = rs_summerhall_applied_ai_protection
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_character_flag = rs_summerhall_applied_palatinate
+				}
+				if = {
+					limit = {
+						exists = liege
+						vassal_contract_has_flag = has_palatinate_contract
+					}
+					add_character_flag = agot_potr_royal_decree_contract_bypass
+					vassal_contract_set_obligation_level = {
+						type = special_contract
+						level = 0
+					}
+					remove_character_flag = agot_potr_royal_decree_contract_bypass
+				}
+				remove_character_flag = rs_summerhall_applied_palatinate
+			}
+		}
+	}
+}
+
+# Lifetime-seat succession is resolved after CK3 has finished distributing all
+# inherited titles, preventing the county from being inherited after the duchy
+# has already returned to the Crown.
+rs_summerhall.0006 = {
+	hidden = yes
+
+	trigger = {
+		has_game_rule = rs_summerhall_lifetime_seat
+		title:c_summerfield = {
+			has_variable = rs_summerhall_status
+			var:rs_summerhall_status = flag:princely
+		}
+		has_title = title:d_summerhall
+		exists = title:h_the_iron_throne.holder
+		NOT = { root = title:h_the_iron_throne.holder }
+	}
+
+	immediate = {
+		rs_return_princely_summerhall_to_crown_effect = yes
+	}
+}
+
+# Use AGOT's Summerhall discovery text, artifact and shared one-time flag.
+# The holding was already converted by the last ruin stage. Do not schedule
+# another conversion here: the palace upgrade has no completed_ruin scope.
+rs_summerhall.0007 = {
+	type = character_event
+	title = agot_ruins.2000.t
+	desc = agot_ruins.2000.desc
+
+	theme = stewardship_domain_focus
+	override_background = { reference = army_camp }
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	artifact = {
+		position = lower_right_portrait
+		target = scope:newly_created_artifact
+	}
+
+	trigger = {
+		NOT = { has_global_variable = summerhall_egg_found }
+	}
+
+	immediate = {
+		character:dragon_morning ?= { save_scope_as = dragon_parent }
+		create_artifact_dragon_egg_greengrey_effect = { OWNER = root }
+		set_global_variable = summerhall_egg_found
+	}
+
+	option = {
+		name = agot_ruins.2000.a
+	}
+}

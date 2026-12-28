@@ -1,0 +1,8 @@
+﻿l_english:
+ rule_rs_princely_summerhall_succession:0 "Princely Summerhall Succession"
+ setting_rs_summerhall_hereditary_seat:0 "Hereditary Princely Seat"
+ setting_rs_summerhall_hereditary_seat_desc:0 "Princely Summerhall passes to its holder's normal heir. Its holder may also possess Dragonstone."
+ setting_rs_summerhall_separate_royal_seats:0 "Separate Royal Seats"
+ setting_rs_summerhall_separate_royal_seats_desc:0 "Princely Summerhall passes normally, but returns to the Crown if its holder inherits or is granted Dragonstone."
+ setting_rs_summerhall_lifetime_seat:0 "Lifetime Princely Seat"
+ setting_rs_summerhall_lifetime_seat_desc:0 "Princely Summerhall returns to the Crown when its holder dies, allowing the monarch to retain it or appoint another member of the royal dynasty."

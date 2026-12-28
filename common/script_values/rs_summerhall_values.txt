@@ -1,0 +1,2 @@
+﻿rs_summerhall_purchase_cost = 1000
+rs_summerhall_annual_rent = 60

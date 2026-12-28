@@ -1,0 +1,67 @@
+﻿rs_grant_summerhall_interaction = {
+	category = interaction_category_diplomacy
+	desc = rs_grant_summerhall_interaction_desc
+	icon = grant_titles_interaction
+
+	auto_accept = yes
+	use_diplomatic_range = no
+	ignores_pending_interaction_block = yes
+	notification_text = RS_GRANT_SUMMERHALL_NOTIFICATION
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			has_title = title:h_the_iron_throne
+			has_title = title:c_summerfield
+			is_at_war = no
+		}
+		title:c_summerfield = { has_variable = rs_summerhall_status }
+		OR = {
+			AND = {
+				title:c_summerfield = {
+					has_variable = rs_summerhall_status
+					var:rs_summerhall_status = flag:princely
+				}
+				scope:actor = { has_title = title:d_summerhall }
+			}
+			title:c_summerfield = {
+				has_variable = rs_summerhall_status
+				var:rs_summerhall_status = flag:ordinary
+			}
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			is_male = yes
+			is_landed = no
+			is_imprisoned = no
+			NOT = { this = scope:actor }
+			NOR = {
+				has_trait = incapable
+				has_trait = kingsguard
+				has_trait = nightswatch
+				has_trait = maester
+				has_trait = septon
+			}
+		}
+		scope:recipient.dynasty ?= scope:actor.dynasty
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { is_available = yes }
+		scope:recipient = { is_available = yes }
+	}
+
+	on_accept = {
+		rs_grant_summerhall_effect = yes
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = rs_grant_summerhall_toast
+				left_icon = scope:actor
+				right_icon = scope:recipient
+			}
+		}
+	}
+
+}

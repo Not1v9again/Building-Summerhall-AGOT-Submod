@@ -1,0 +1,54 @@
+﻿l_english:
+ d_summerhall:0 "Summerhall"
+ d_summerhall_adj:0 "Summerhall"
+
+ rs_establish_summerhall_decision:0 "Establish Summerhall"
+ rs_establish_summerhall_decision_desc:0 "With Dorne bound to the Iron Throne, the Crown can establish a southern royal seat along the road between King's Landing and Sunspear. The quiet country around Red Ridge offers seclusion, warm weather, and ready access to the newly united realm."
+ rs_establish_summerhall_decision_tooltip:0 "Acquire the lands at Red Ridge and prepare the site of Summerhall."
+ rs_establish_summerhall_decision_confirm:0 "Choose how the Crown will acquire the land"
+ rs_establish_summerhall_decision_acquisition_effect_tt:0 "You will decide whether to purchase, lease, or claim the land, or postpone your plans."
+ rs_establish_summerhall_decision_site_effect_tt:0 "If you proceed, Red Ridge will be prepared as the site of Summerhall."
+
+ rs_determine_summerhall_status_decision:0 "Determine Summerhall's Status"
+ rs_determine_summerhall_status_decision_desc:0 "Summerhall stands as a seat fit for the royal family. The Crown must decide whether it will be a princely seat attached to the Crownlands or an ordinary castle subject to the established jurisdiction of the Stormlands."
+ rs_determine_summerhall_status_decision_tooltip:0 "Decide whether Summerhall will become a protected princely seat directly beneath the Iron Throne or return to the Stormlands as an ordinary lordship."
+ rs_determine_summerhall_status_decision_confirm:0 "Settle Summerhall's place in the realm"
+ rs_summerhall_palace_not_completed_tt:0 "The palace of Summerhall has yet to be completed."
+ rs_determine_summerhall_status_princely_effect_tt:0 "#V Princely Seat#!: Summerhall will be attached to the Crownlands. When held by a vassal, it will be a protected direct vassal of the Iron Throne with a Palatinate contract. Its succession will follow the selected #V Princely Summerhall Succession#! game rule."
+ rs_determine_summerhall_status_ordinary_effect_tt:0 "#V Ordinary Castle#!: Summerhall will return to the established vassal hierarchy of the Stormlands."
+
+ rs_summerhall.0001.t:0 "A Place for Summerhall"
+ rs_summerhall.0001.desc:0 "Dorne now answers to the Iron Throne, and the southern road deserves a royal seat of its own. Red Ridge in Summerfield would offer the royal family peace, distance from court, and a place from which to watch over the new settlement of the realm.\n\n[rs_former_county_holder.GetTitledFirstName] presently holds the county, while [rs_stormlands_holder.GetTitledFirstName] speaks for the ancient rights of the Stormlands. The land may be bought outright, held under a lasting lease, or claimed by royal authority."
+ rs_summerhall.0001.a:0 "Purchase the land outright."
+ rs_summerhall.0001.b:0 "Lease the land from the Stormlands."
+ rs_summerhall.0001.c:0 "Claim it for the Crown."
+
+ rs_summerhall_postpone:0 "Not now. Summerhall can wait."
+ rs_summerhall_postpone_tt:0 "You postpone these plans without spending gold or acquiring land. You may take the decision again later."
+
+ rs_summerhall.0004.t:0 "The Crown's Own Land"
+ rs_summerhall.0004.desc:0 "The Crown already possesses Summerfield. No lord need be bought out, no ancient jurisdiction disturbed, and no lease agreed. Red Ridge may be set aside for the royal family's new southern seat by my word alone."
+ rs_summerhall.0004.a:0 "Then let the work begin."
+
+ rs_summerhall.0002.t:0 "The Place of Summerhall"
+ rs_summerhall.0002.desc:0 "Summerhall is a palace fit for the blood of kings, a quiet retreat from the burdens of court. Its place in the realm remains mine to settle.\n\nI may establish a princely seat attached to the Crownlands and directly beneath the Iron Throne, protected as an extension of the Crown. Or I may leave Summerhall within the ordinary chain of the Stormlands, a fine castle but no separate royal jurisdiction."
+ rs_summerhall.0002.a:0 "Summerhall is an extension of the Crown."
+ rs_summerhall.0002.b:0 "It is just another castle."
+
+ rs_summerhall.0003.t:0 "The Quiet Seat Returns"
+ rs_summerhall.0003.desc:0 "Summerhall has returned to the Iron Throne. Its halls may remain part of my own domain, or I may settle another landless man of my dynasty there and renew its purpose as a quiet seat for the royal family."
+ rs_summerhall.0003.a:0 "Someone else merits peace and quiet."
+ rs_summerhall.0003.b:0 "I'll keep it for myself."
+
+ rs_grant_summerhall_interaction:0 "Grant Summerhall"
+ rs_grant_summerhall_interaction_desc:0 "Grant Summerhall to this adult, landless man of your dynasty. Its constitutional status will determine whether he becomes a protected prince beneath the Iron Throne or an ordinary lord beneath the Stormlands."
+ RS_GRANT_SUMMERHALL_NOTIFICATION:0 "You have been granted Summerhall by [actor.GetTitledFirstName]."
+ rs_grant_summerhall_toast:0 "Summerhall Granted to [recipient.GetShortUINameNoTooltip]"
+ rs_summerhall_grant_available_tt:0 "You may grant Summerhall through the #V Grant Summerhall#! character interaction with any eligible adult, landless man of your dynasty."
+ rs_summerhall_existing_holder_keeps_seat_tt:0 "Summerhall's current holder will retain the seat under its chosen status."
+ rs_summerhall_choose_recipient_tt:0 "Use the #V Grant Summerhall#! character interaction on the eligible dynast you wish to settle there."
+ rs_summerhall_build_palace_tt:0 "The castle site at Summerhall will be established."
+ rs_summerhall_lease_tt:0 "The Iron Throne will pay #V 60#! gold each year to the current holder of the Stormlands until Summerhall is restored to the ordinary Stormlands hierarchy."
+ rs_summerhall_claim_tt:0 "The claim incurs #V 10#! Tyranny. Every living member of the Stormlands holder's house loses #V 30#! Opinion of you for #V 15 years#!."
+
+ rs_claimed_stormlands_land_opinion:0 "Claimed Stormlands Land for the Crown"
